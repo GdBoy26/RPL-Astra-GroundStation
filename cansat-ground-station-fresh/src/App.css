@@ -1,0 +1,525 @@
+/* ========================================================= */
+/* --- APP LAYOUT & CORE STYLES --- */
+/* ========================================================= */
+
+/* Main App Container */
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+}
+
+/* Content Wrapper (Holds the tab content: Dashboard, Graphs, Log) */
+.content-wrapper {
+    flex-grow: 1; 
+    min-height: 0;
+    overflow: hidden; 
+    padding: 4px;
+    box-sizing: border-box;
+    /* CRITICAL FIX FOR LOG SCROLLING: Must use 100% height to be constrained by parent's flex sizing */
+    height: 100%;
+}
+
+/* Top Raw Telemetry Bar */
+.top-bar {
+    background-color: var(--color-medium);
+    border: 1px solid var(--color-border);
+    padding: 8px 0;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Source Code Pro', monospace;
+    flex-shrink: 0;
+}
+
+/* Tab Navigation */
+.tab-nav {
+    display: flex;
+    border-bottom: 2px solid var(--color-border);
+    flex-shrink: 0;
+}
+.tab-button {
+    background-color: var(--color-light);
+    color: var(--color-text);
+    padding: 8px 16px;
+    margin-right: 4px;
+    border: 1px solid var(--color-border);
+    border-bottom: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.tab-button.active {
+    background-color: var(--color-medium);
+    border-top: 2px solid var(--color-green);
+}
+.tab-button:hover {
+    background-color: var(--color-border);
+}
+
+/* ========================================================= */
+/* --- DASHBOARD TAB LAYOUT (dashboard-layout-container) --- */
+/* ========================================================= */
+
+.dashboard-layout-container {
+    display: flex;
+    flex-grow: 1;
+    min-height: 100%;
+    height: 100%;
+    gap: 10px; /* Gap between sidebar and main content */
+    overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+    --sidebar-width: 250px;
+    width: var(--sidebar-width);
+    background-color: var(--color-medium);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+    overflow-y: auto; 
+}
+.group-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 4px;
+    margin-bottom: 8px;
+    margin-top: 10px;
+}
+
+/* Logos & Details */
+.logo-group {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-border);
+}
+.logo-box {
+    background-color: var(--color-medium); /* Panel background color */
+    padding: 5px;
+    margin: 4px 0; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    height: auto;
+}
+.logo-group img {
+    max-width: 100%;
+    height: auto; 
+    object-fit: contain;
+    display: block;
+}
+.logo-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px; 
+}
+.logo-row .logo-box {
+    flex-grow: 1; 
+    margin: 4px 0;
+}
+.mission-details-group p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+.mission-details-group .highlight-text {
+    color: var(--color-green);
+    font-weight: bold;
+}
+
+/* Serial Controls */
+.select-input {
+    width: 100%;
+    padding: 6px;
+    margin-bottom: 6px;
+    background-color: var(--color-light); 
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+}
+.connect-button {
+    width: 100%;
+    padding: 8px;
+    background-color: var(--color-green-dark); 
+    color: var(--color-text); 
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    margin-top: 4px;
+}
+.connect-button.connected {
+    background-color: var(--color-border);
+    color: var(--color-green);
+    cursor: default;
+}
+
+/* Main Content Area */
+.main-content-area-sketch {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-medium);
+    padding: 10px;
+    overflow: hidden; 
+}
+
+/* Command Buttons */
+.command-group-sketch-main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    flex-shrink: 0;
+}
+.command-button.command-calibrate {
+    grid-column: span 1;
+    background-color: var(--color-blue);
+    color: white;
+}
+.command-button.command-calibrate.hover-effect:hover {
+    background-color: #3B82F6; 
+}
+.command-button {
+    padding: 10px;
+    background-color: var(--color-light);
+    color: var(--color-text);
+    border: 1px solid var(--color-border);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.command-button.hover-effect:hover {
+    background-color: var(--color-border);
+}
+.command-button.telemetry-button.running {
+    background-color: var(--color-red);
+    color: white;
+}
+.command-button.telemetry-button.running.hover-effect:hover {
+    background-color: #DC2626; 
+}
+.command-button:active {
+    transform: scale(0.99);
+}
+
+/* Telemetry Grid & Visualization */
+.telemetry-vis-area {
+    display: flex;
+    flex-grow: 1;
+    gap: 10px;
+    min-height: 0;
+}
+
+/* Telemetry Data Grid */
+.telemetry-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 45%; 
+    flex-shrink: 0;
+    overflow: hidden;
+}
+.data-card {
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.card-title {
+    font-size: 11px;
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+}
+.card-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-green);
+}
+.card-unit {
+    font-size: 12px;
+    color: var(--color-text-dim);
+    margin-left: 4px;
+}
+
+/* Visualization Group */
+.visualization-group {
+    flex-grow: 1;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+    min-height: 0;
+}
+.cansat-3d-box {
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+}
+.canvas-wrapper {
+    flex-grow: 1;
+    min-height: 0;
+    width: 100%;
+    background-color: var(--color-dark);
+}
+.status-orientation-box {
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.box-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 4px;
+}
+.attitude-display p {
+    font-size: 12px;
+    margin: 0;
+    color: var(--color-text);
+    font-family: 'Source Code Pro', monospace;
+}
+.sensor-status-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    padding-bottom: 2px;
+    border-bottom: 1px dotted var(--color-border);
+}
+.status-box {
+    padding: 2px 6px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--color-dark); 
+    border-radius: 2px;
+}
+.status-box-active {
+    background-color: var(--color-green);
+}
+.status-box-nominal {
+    background-color: var(--color-yellow);
+}
+.status-box-inactive {
+    background-color: var(--color-red);
+    color: white; 
+}
+.acceleration-group {
+    background-color: var(--color-medium);
+    border: 1px solid var(--color-border);
+    padding: 10px;
+    flex-shrink: 0;
+}
+.acceleration-group .group-title {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.accel-display-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+.acceleration-group .data-card {
+    background-color: var(--color-dark);
+}
+
+/* Placeholder for other tabs */
+.tab-placeholder {
+    padding: 20px;
+    font-size: 20px;
+    color: var(--color-border);
+    text-align: center;
+}
+
+/* --- NOTIFICATION STYLES --- */
+.notification-bar {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 10px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 1000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s, transform 0.3s;
+    min-width: 300px;
+    text-align: center;
+}
+.notification-bar.success {
+    background-color: var(--color-green);
+    color: var(--color-dark);
+}
+.notification-bar.error {
+    background-color: var(--color-red);
+    color: white;
+}
+.notification-bar.info {
+    background-color: var(--color-blue);
+    color: white;
+}
+
+/* ========================================================= */
+/* --- CSV DATA LOG STYLES (Rustic Terminal Look with Scroll Fix) --- */
+/* ========================================================= */
+
+.data-log-container-rustic {
+    background-color: var(--color-log-background);
+    border: 4px solid var(--color-log-border-silver);
+    flex-grow: 1; 
+    min-height: 0; 
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    font-family: monospace;
+    font-size: 13px;
+    height: 100%; 
+}
+
+.log-header-rustic {
+    display: flex;
+    padding: 8px 0;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--color-log-border-silver);
+    font-weight: bold;
+    color: var(--color-log-text-mono);
+    flex-shrink: 0;
+}
+
+.log-entries-rustic {
+    overflow-y: auto; 
+    flex-grow: 1; 
+}
+
+.log-row-rustic {
+    display: flex;
+    padding: 3px 0;
+    line-height: 1.4;
+}
+
+.log-row-rustic > span {
+    padding-right: 10px;
+    overflow: hidden;
+}
+
+.log-raw {
+    min-width: 0;
+    overflow-x: auto; 
+    white-space: nowrap;
+    color: var(--color-log-text-mono);
+    font-size: 12px;
+}
+
+.log-type-telemetry {
+    color: var(--color-log-text-mono);
+}
+.log-type-system {
+    color: var(--color-yellow);
+}
+.log-type-command {
+    color: var(--color-blue);
+}
+.log-type-serial {
+    color: var(--color-purple);
+}
+.log-type-event {
+    color: var(--color-green);
+}
+.log-timestamp {
+    color: var(--color-log-text-dim);
+}
+
+/* ========================================================= */
+/* --- GRAPHS & MAP STYLES FIXES --- */
+/* ========================================================= */
+
+.graphs-map-container {
+    display: flex;
+    flex-grow: 1; /* Occupy all available space in the content wrapper */
+    gap: 10px;
+    height: 100%; /* Important: Takes up 100% of the tab area */
+    padding: 10px;
+    background-color: var(--color-medium);
+    border: 1px solid var(--color-border);
+}
+
+.charts-column {
+    display: flex;
+    flex-direction: column;
+    width: 300px; /* Fixed width for the vertical stack of charts */
+    flex-shrink: 0;
+    gap: 10px;
+    min-height: 0;
+}
+
+.map-column {
+    flex-grow: 1; /* Map takes all remaining width */
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-area {
+    flex-grow: 1; /* Map occupies all vertical space in the right column */
+    min-height: 0;
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fix for Leaflet Map container within map-area */
+.leaflet-map-container {
+    flex-grow: 1; 
+    min-height: 0;
+    height: 100%; 
+}
+
+.chart-box {
+    flex-grow: 1; /* Charts share the vertical space equally */
+    min-height: 150px; /* Minimum size for the chart component */
+    background-color: var(--color-dark);
+    border: 1px solid var(--color-border);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+}
+
+.map-loading {
+    padding: 20px;
+    text-align: center;
+    color: var(--color-text-dim);
+}
+
+.gps-data-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 10px;
+    background-color: var(--color-dark);
+    border-top: 1px solid var(--color-border);
+    font-size: 13px;
+    color: var(--color-text);
+}
+.gps-footer-item {
+    color: var(--color-green);
+    font-family: monospace;
+}

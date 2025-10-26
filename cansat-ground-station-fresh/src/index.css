@@ -1,0 +1,62 @@
+/* Global CSS reset and dark theme enforcement */
+
+:root {
+    /* Color Palette & Base Styles (High Contrast Mission Control Theme) */
+    --color-dark: #0D131D;      /* Deeper Space Blue/Black (Base Background) */
+    --color-medium: #192231;    /* Panel Background */
+    --color-light: #263347;     /* Input/Button Background */
+    --color-border: #4A5568;    /* Borders/Dividers/Dim Text */
+    --color-text: #E5E7EB;      /* Main Text/High Contrast */
+    --color-text-dim: #9FA6B2;  /* Titles/Units */
+    --color-accent: #6B7280;    /* Gray 500 for secondary action */
+    
+    --color-green: #34D399;     /* Brighter Green for Data/Active Status */
+    --color-green-dark: #047857; /* Darker green for connect button */
+    --color-yellow: #FBBF24;    /* Brighter Yellow/Amber (Nominal/Warning) */
+    --color-red: #F87171;       /* Inactive/Error */
+    --color-blue: #60A5FA;      /* Calibrate Button/System Command */
+    --color-purple: #A78BFA;
+
+    /* Log Specific Mono Colors (Defined here for global availability) */
+    --color-log-background: #000000;
+    --color-log-border-silver: #A9A9A9;
+    --color-log-text-mono: #00FF00;
+    --color-log-text-dim: #00A300;
+    
+    /* Global Typography */
+    font-family: 'Inter', sans-serif, monospace;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* CRITICAL: Ensure full viewport coverage for Flexbox hierarchy */
+html, body, #root {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-dark);
+    color: var(--color-text);
+    height: 100%;
+    width: 100%;
+    overflow: hidden; 
+    box-sizing: border-box;
+}
+
+/* Ensure React root container fills the page and acts as the main flex container */
+#root {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Fix for Leaflet Map - if/when implemented */
+.map-wrapper {
+    height: 100%;
+    width: 100%;
+    border: 2px solid var(--color-border);
+}
+#leaflet-map-container {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-medium);
+}
+.marker-icon { color: #F87171; font-size: 24px; }

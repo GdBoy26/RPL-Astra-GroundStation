@@ -1,0 +1,13 @@
+# Dependencies - This is the most critical exclusion
+/node_modules
+
+# Build output directories
+/cansat-ground-station-app/dist
+/cansat-astrasat-backend/dist
+
+# Logs and runtime files
+npm-debug.log*
+.DS_Store
+
+# Environment variables
+.env
